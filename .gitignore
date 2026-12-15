@@ -8,3 +8,4 @@ node_modules/
 site/*
 !site/index.src.html
 !site/make.mjs
+.env*
