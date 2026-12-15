@@ -1,0 +1,17 @@
+{
+  "name": "sealed-ratings",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Juror scores that nobody can read before the jury closes, on the Shutter API",
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test test/",
+    "replay:seal": "node scripts/replay-r1.mjs seal",
+    "replay:open": "node scripts/replay-r1.mjs open"
+  },
+  "dependencies": {
+    "@shutter-network/shutter-sdk": "0.0.2",
+    "viem": "^2.23.2"
+  }
+}

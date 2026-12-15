@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="%CSP%">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Encrypt a file on your computer, publish it, and let everyone open it at the time you set.">
+<meta name="theme-color" content="#0f0f0f">
+<title>Seal a file until a date</title>
+<style>%CSS%</style>
+</head>
+<body>
+<header class="bar">
+  <p class="logo"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4.5 19v-6.5a7.5 7.5 0 0 1 15 0V19" fill="none" stroke="currentColor" stroke-width="4.6"/></svg>Sealed File</p>
+  <div class="tabs" role="tablist" aria-label="What to do">
+    <button role="tab" id="tab-seal" aria-controls="seal" aria-selected="true">Seal</button>
+    <button role="tab" id="tab-open" aria-controls="unseal" aria-selected="false" tabindex="-1">Open</button>
+  </div>
+  <p id="net" class="net" role="status"></p>
+</header>
+<main class="desk">
+  <section class="work" id="seal" role="tabpanel" aria-labelledby="tab-seal">
+    <h1>Seal a file</h1>
+    <p class="lead">It is encrypted on this computer and never uploaded.</p>
+    <ol class="steps">
+      <li id="s1">
+        <h2>Opening time</h2>
+        <div class="pair"><label>Date<input type="date" id="day"></label><label>Time, UTC<input type="time" id="time" step="60"></label></div>
+        <p id="local" class="hint"></p>
+        <label>Public title<input type="text" id="label" maxlength="120" autocomplete="off" placeholder="Round results"></label>
+        <fieldset class="pick"><legend>Network</legend>
+          <label><input type="radio" name="network" value="chiado" checked><span>Practice<small>Testnet</small></span></label>
+          <label><input type="radio" name="network" value="gnosis"><span>For real<small>Gnosis Chain</small></span></label>
+        </fieldset>
+        <button id="reserve" class="main">Reserve this time</button>
+        <p id="reserved" class="out" role="status"></p>
+      </li>
+      <li id="s2" class="off">
+        <h2>File</h2>
+        <label class="drop" id="drop-file"><input type="file" id="file" disabled><span><b>Choose a file</b>or drop it here, up to 8 MB</span></label>
+        <p class="hint">You can disconnect from the internet now. Nothing below needs it.</p>
+        <p id="sealed" class="out" role="status"></p>
+      </li>
+      <li id="s3" class="off">
+        <h2>Results</h2>
+        <div class="pair"><div><button id="saveSealed" class="main" disabled>Save the sealed file</button><p class="hint">Publish this one anywhere.</p></div>
+        <div><button id="saveBackup" disabled>Save the backup key</button><p class="hint">Keep it private. Publish it only if Shutter is down on the day.</p></div></div>
+      </li>
+    </ol>
+  </section>
+  <section class="work" id="unseal" role="tabpanel" aria-labelledby="tab-open" hidden>
+    <h1>Open a sealed file</h1>
+    <p class="lead">Check its date on chain, then read it once the date has passed.</p>
+    <label class="drop" id="drop-check"><input type="file" id="check" accept=".json,application/json"><span><b>Choose a sealed file</b>or drop it here</span></label>
+    <p id="c-check" class="out" role="status"></p>
+    <div id="actions" hidden>
+      <div class="pair"><div><button id="open" class="main">Open the file</button></div><div><label class="button"><input type="file" id="backup" accept=".json,application/json"><span>Use a backup key</span></label></div></div>
+      <p id="c-open" class="out" role="status"></p>
+      <button id="saveOriginal" class="main" hidden>Save the original</button>
+    </div>
+  </section>
+  <aside class="stage" aria-label="What everyone sees">
+    <div class="sheet" id="sheet">
+      <div class="sheet__bar"><b id="p-title"></b><span id="p-state" class="state"></span></div>
+      <div class="sheet__body">
+        <p class="soft">Opens</p>
+        <p class="date" id="p-date"></p>
+        <dl id="p-facts"></dl>
+        <div id="p-content" class="content"></div>
+      </div>
+    </div>
+  </aside>
+</main>
+<section class="limits" aria-labelledby="limits-h">
+  <h2 id="limits-h">Limits of sealing</h2>
+  <ul>
+    <li>Enough key holders working together can open a file early. The page shows how many that takes.</li>
+    <li>It cannot show who saw the original before it was sealed.</li>
+    <li>Shutter calls this service early-stage, so save the backup key.</li>
+    <li>This page can contact Shutter and two public nodes per network. The browser blocks every other address.</li>
+  </ul>
+</section>
+<script>%BLST%</script>
+<script>%APP%</script>
+</body>
+</html>

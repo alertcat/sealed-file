@@ -1,0 +1,13 @@
+{
+ "v": 1,
+ "network": "chiado",
+ "mode": "time",
+ "id": "deep-funding-originality-r1-replay",
+ "nonce": "0xe36bf40add1eb303026775f004ceaf60",
+ "opensAt": 1797358319,
+ "identityPrefix": "0x1b75b6c13c9d8e871801262e371421622e23dacbd957a1c6ac78929dea0ab8ef",
+ "identity": "0x86a23f5dedbe185bcacc34322f032c7b5f61e2c2e517320720a837cd22d34745",
+ "eon": 16,
+ "eonKey": "0x8675347b53e2b1f0941b7ea6f0f89f6d3118deaf7452fd90a9d17fa6b4469d80895ba035420c2e19b7c5a95788ed23670dda180842f56c49690e8114a3bfd56d2b0d5e9e89568442902464fb2e44176629c0abea9d18d3142913ba607b0c6b7c",
+ "registrationTx": "0x01909626320dec281891e6402713434d9f5f30fb6594596e6c67f8f8f5a46e93"
+}

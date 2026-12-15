@@ -1,0 +1,308 @@
+[
+ {
+  "repo": "a16z/halmos",
+  "juror": "0xf730c31246b98fCA431Ce3D0Cc68aa77da0e6c12",
+  "ok": true,
+  "score": 69
+ },
+ {
+  "repo": "a16z/helios",
+  "juror": "0xD353a8c444ef083c7f7a4a52419CC7a62eB6a765",
+  "ok": true,
+  "score": 80
+ },
+ {
+  "repo": "eth-infinitism/account-abstraction",
+  "juror": "0xaAa35161b89Dee0a7B90Eaff58EFDB2B8D99d602",
+  "ok": true,
+  "score": 60
+ },
+ {
+  "repo": "eth-infinitism/account-abstraction",
+  "juror": "0x0dC983b20FD0904e47ac5842E6B935cB9971dc83",
+  "ok": true,
+  "score": 70
+ },
+ {
+  "repo": "aestus-relay/mev-boost-relay",
+  "juror": "0xB82DdcC0f10c832572C89B66948F1d096237630d",
+  "ok": true,
+  "score": 89
+ },
+ {
+  "repo": "argotorg/solidity",
+  "juror": "0x44162cD75b0cc2492bed79A7CaF61107034a1df2",
+  "ok": true,
+  "score": 80
+ },
+ {
+  "repo": "argotorg/solidity",
+  "juror": "0x5C4eec55fC3616fa69463B04B469A9eE18cd75d7",
+  "ok": true,
+  "score": 100
+ },
+ {
+  "repo": "argotorg/solidity",
+  "juror": "0x179F3B51459fe67c24e58568c207Da30074a8F9A",
+  "ok": true,
+  "score": 95
+ },
+ {
+  "repo": "argotorg/solidity",
+  "juror": "0x7Ba372F254f021816f9cD8FC04568Be021a10540",
+  "ok": true,
+  "score": 80
+ },
+ {
+  "repo": "axiom-crypto/snark-verifier",
+  "juror": "0xC0a3Db0296C9b267E66F18000c77181b051Ee5aA",
+  "ok": true,
+  "score": 90
+ },
+ {
+  "repo": "axiom-crypto/snark-verifier",
+  "juror": "0xb2561d08739Dd70409b0487D0c14B419E0d53477",
+  "ok": true,
+  "score": 48
+ },
+ {
+  "repo": "blockscout/blockscout",
+  "juror": "0xab5821f0D232747679b7Cd8610E6a03E19a134b9",
+  "ok": true,
+  "score": 60
+ },
+ {
+  "repo": "DefiLlama/chainlist",
+  "juror": "0x1B0b2F77228E58318ac13533c4a250ef3C2A079d",
+  "ok": true,
+  "score": 80
+ },
+ {
+  "repo": "erigontech/erigon",
+  "juror": "0x471d160efBc79c584F472be8A08047823ad6B92D",
+  "ok": true,
+  "score": 70
+ },
+ {
+  "repo": "EspressoSystems/jellyfish",
+  "juror": "0xBd1DBF83eCB84B9EcC198Efe4C7eF41a553aC12A",
+  "ok": true,
+  "score": 50
+ },
+ {
+  "repo": "ethereum/consensus-specs",
+  "juror": "0xcd76cC4513BF4a5975173819C24BAF014b5b770c",
+  "ok": true,
+  "score": 95
+ },
+ {
+  "repo": "ethereum/eips",
+  "juror": "0xfC90aA3f0F7Bbe97A157F9d1aFcfE524F260516a",
+  "ok": true,
+  "score": 92
+ },
+ {
+  "repo": "ethereum/eips",
+  "juror": "0x478CF8aE5596DeD1C5b8a11eaE07be15dfC88eA4",
+  "ok": true,
+  "score": 100
+ },
+ {
+  "repo": "ethereum/go-ethereum",
+  "juror": "0x3A7cD0859e531798fF2861035f541CF84d9335af",
+  "ok": true,
+  "score": 80
+ },
+ {
+  "repo": "argotorg/solidity",
+  "juror": "0xE9Cd734aDb89B5387C85dB5D70A01d22C796Fbe3",
+  "ok": true,
+  "score": 80
+ },
+ {
+  "repo": "argotorg/solidity",
+  "juror": "0xC00F51Ea4b41eC93Eaa351c40d2bA53547A75d50",
+  "ok": true,
+  "score": 80
+ },
+ {
+  "repo": "ethereum/web3.py",
+  "juror": "0x354339B01182d3A9b03fdb3F1B5B0CE11bc21D2d",
+  "ok": true,
+  "score": 70
+ },
+ {
+  "repo": "ethers-io/ethers.js",
+  "juror": "0x3648a520F9C81596f05dA3796d03B9242ea7DD16",
+  "ok": true,
+  "score": 90
+ },
+ {
+  "repo": "ethers-io/ethers.js",
+  "juror": "0x21D80046ad653251B04Fc9aeeA966136C53566C8",
+  "ok": true,
+  "score": 95
+ },
+ {
+  "repo": "ethpandaops/checkpointz",
+  "juror": "0x0640A565380cdbd0558CF602285cA46Efd5d0474",
+  "ok": true,
+  "score": 50
+ },
+ {
+  "repo": "ethpandaops/ethereum-helm-charts",
+  "juror": "0xdFECff1293a4115480cEAE755b2c9aa0703703a7",
+  "ok": true,
+  "score": 50
+ },
+ {
+  "repo": "flashbots/mev-boost",
+  "juror": "0xc549A0169a3ecd152764a9BD7622ffb1fCB59d36",
+  "ok": true,
+  "score": 100
+ },
+ {
+  "repo": "flashbots/rbuilder",
+  "juror": "0x478DcCE8c4AA4aCea2a91c1C17A7aD2b5ea7b6f4",
+  "ok": true,
+  "score": 70
+ },
+ {
+  "repo": "foundry-rs/foundry",
+  "juror": "0xb692Ae125B136Da28214b95Ffb16F0D36f02cb2B",
+  "ok": true,
+  "score": 100
+ },
+ {
+  "repo": "foundry-rs/foundry",
+  "juror": "0xeFa44C46bBb2731c19b4418a016578b7ED774e90",
+  "ok": true,
+  "score": 95
+ },
+ {
+  "repo": "foundry-rs/foundry",
+  "juror": "0xBA6C6b4CA8FBf53F3302AF3B5e87d4cE7e6f45A5",
+  "ok": true,
+  "score": 80
+ },
+ {
+  "repo": "foundry-rs/foundry",
+  "juror": "0x3Ab9d48faBBD10E2ec9eD60c227f303397Cd6A1E",
+  "ok": true,
+  "score": 90
+ },
+ {
+  "repo": "foundry-rs/foundry",
+  "juror": "0x88182aCbce28F5019c1782A472390Bf2abDccdFe",
+  "ok": true,
+  "score": 80
+ },
+ {
+  "repo": "intellij-solidity/intellij-solidity",
+  "juror": "0x25a1F1a4B0cD89EEe10B5F5DA4D1e72e497c206F",
+  "ok": true,
+  "score": 80
+ },
+ {
+  "repo": "libp2p/libp2p",
+  "juror": "0xdf86efDd729e5A1C13C6E10D2AAB3432d9dE1A9F",
+  "ok": true,
+  "score": 90
+ },
+ {
+  "repo": "libp2p/libp2p",
+  "juror": "0x772bDc212C04ccc410F116a4fEC10F156fe43020",
+  "ok": true,
+  "score": 90
+ },
+ {
+  "repo": "nethereum/nethereum",
+  "juror": "0xb18F1503655F3D40dF93707e6DEeAf556B95B2F2",
+  "ok": true,
+  "score": 90
+ },
+ {
+  "repo": "nethereum/nethereum",
+  "juror": "0xE55E024fF7566D910443421405c5Fda6b412BEa1",
+  "ok": true,
+  "score": 85
+ },
+ {
+  "repo": "nethermindeth/nethermind",
+  "juror": "0x34B3a0858632623f8f108d2e46CACB6C2c1f5180",
+  "ok": true,
+  "score": 70
+ },
+ {
+  "repo": "openzeppelin/openzeppelin-contracts",
+  "juror": "0xd90Fa58a5a318ACc48CC088277fC3106Ec0e8FC8",
+  "ok": true,
+  "score": 80
+ },
+ {
+  "repo": "openzeppelin/openzeppelin-contracts",
+  "juror": "0x1e398A0ee2e39def9D54f83c30731042847A0f8C",
+  "ok": true,
+  "score": 85
+ },
+ {
+  "repo": "paradigmxyz/reth",
+  "juror": "0x105F9938d64187fF831C2AF543696Fb1E01412cA",
+  "ok": true,
+  "score": 80
+ },
+ {
+  "repo": "Plonky3/Plonky3",
+  "juror": "0x77Cf7ED63eE72fBcFb21686bf38CAd091b6fA38c",
+  "ok": true,
+  "score": 75
+ },
+ {
+  "repo": "remix-project-org/remix-project",
+  "juror": "0x4855987111eA024E9abfda117970d627ff22D416",
+  "ok": true,
+  "score": 60
+ },
+ {
+  "repo": "remix-project-org/remix-project",
+  "juror": "0x07f216c77cb894f79d19407f4b0509F4Fd12Bf9B",
+  "ok": true,
+  "score": 95
+ },
+ {
+  "repo": "remix-project-org/remix-project",
+  "juror": "0x6bE2b6c70d4C5644961cDd1ab15Edaf5B2860c8C",
+  "ok": true,
+  "score": 80
+ },
+ {
+  "repo": "status-im/nimbus-eth2",
+  "juror": "0x872BfC1dafA5e239Ffa7D0842E1b9F7B8Fd8BC0A",
+  "ok": true,
+  "score": 96
+ },
+ {
+  "repo": "succinctlabs/op-succinct",
+  "juror": "0x1C9608524eEA82Dd7359159fBAf8F119b113c56f",
+  "ok": true,
+  "score": 49
+ },
+ {
+  "repo": "supranational/blst",
+  "juror": "0xAD2477e89C0AE5d9bD221A0899A61dD5BE81F5F0",
+  "ok": true,
+  "score": 99
+ },
+ {
+  "repo": "swiss-knife-xyz/swiss-knife",
+  "juror": "0x19FD97fB1EceDd3bb102a561fF2ad6bC85932EE3",
+  "ok": true,
+  "score": 80
+ },
+ {
+  "repo": "vyperlang/vyper",
+  "juror": "0x3Bb2e113B3a858D9c92daFe6d49C24DFB6fF2D2F",
+  "ok": true,
+  "score": 80
+ }
+]

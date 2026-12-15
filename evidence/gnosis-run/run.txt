@@ -1,0 +1,13 @@
+2026-12-15T18:51:47Z $ node cli.mjs seal round-1-averages.csv --opens 2026-12-15T18:56Z
+Sealed. Opens 2026-12-15T18:56:00.000Z; 3 of Shutter's 5 key holders are needed to open it.
+Publish:      evidence/gnosis-run/sealed.json
+Keep private: evidence/gnosis-run/sealed.PRIVATE-backup-key.json
+SHA-256 of your original: 0x9615a40ae60666d47fadf0e3e40e1449133e14dc96a6a68df217ebf3fdbc3f57 (compare after it opens; do not publish it before)
+
+2026-12-15T18:51:48Z $ node cli.mjs open sealed.json
+Still sealed until 2026-12-15 18:56 UTC. Shutter answered: "timestamp not reached yet, decryption key requested too early".
+
+2026-12-15T18:56:07Z $ node cli.mjs open sealed.json
+Opened: opened-round-1-averages.csv, 1364 bytes, SHA-256 0x9615a40ae60666d47fadf0e3e40e1449133e14dc96a6a68df217ebf3fdbc3f57
+
+identical to the original: true

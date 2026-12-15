@@ -1,0 +1,208 @@
+{
+ "network": "chiado",
+ "opensAt": "2026-12-15T18:11:59.000Z",
+ "scores": 51,
+ "openedOk": 51,
+ "repositories": 33,
+ "identicalToPublished": 33,
+ "rows": [
+  {
+   "repo": "a16z/halmos",
+   "published": 0.69,
+   "opened": 0.69,
+   "ratings": 1
+  },
+  {
+   "repo": "a16z/helios",
+   "published": 0.8,
+   "opened": 0.8,
+   "ratings": 1
+  },
+  {
+   "repo": "aestus-relay/mev-boost-relay",
+   "published": 0.89,
+   "opened": 0.89,
+   "ratings": 1
+  },
+  {
+   "repo": "argotorg/solidity",
+   "published": 0.858333,
+   "opened": 0.8583333333333333,
+   "ratings": 6
+  },
+  {
+   "repo": "axiom-crypto/snark-verifier",
+   "published": 0.69,
+   "opened": 0.69,
+   "ratings": 2
+  },
+  {
+   "repo": "blockscout/blockscout",
+   "published": 0.6,
+   "opened": 0.6,
+   "ratings": 1
+  },
+  {
+   "repo": "DefiLlama/chainlist",
+   "published": 0.8,
+   "opened": 0.8,
+   "ratings": 1
+  },
+  {
+   "repo": "erigontech/erigon",
+   "published": 0.7,
+   "opened": 0.7,
+   "ratings": 1
+  },
+  {
+   "repo": "EspressoSystems/jellyfish",
+   "published": 0.5,
+   "opened": 0.5,
+   "ratings": 1
+  },
+  {
+   "repo": "eth-infinitism/account-abstraction",
+   "published": 0.65,
+   "opened": 0.65,
+   "ratings": 2
+  },
+  {
+   "repo": "ethereum/consensus-specs",
+   "published": 0.95,
+   "opened": 0.95,
+   "ratings": 1
+  },
+  {
+   "repo": "ethereum/eips",
+   "published": 0.96,
+   "opened": 0.96,
+   "ratings": 2
+  },
+  {
+   "repo": "ethereum/go-ethereum",
+   "published": 0.8,
+   "opened": 0.8,
+   "ratings": 1
+  },
+  {
+   "repo": "ethereum/web3.py",
+   "published": 0.7,
+   "opened": 0.7,
+   "ratings": 1
+  },
+  {
+   "repo": "ethers-io/ethers.js",
+   "published": 0.925,
+   "opened": 0.925,
+   "ratings": 2
+  },
+  {
+   "repo": "ethpandaops/checkpointz",
+   "published": 0.5,
+   "opened": 0.5,
+   "ratings": 1
+  },
+  {
+   "repo": "ethpandaops/ethereum-helm-charts",
+   "published": 0.5,
+   "opened": 0.5,
+   "ratings": 1
+  },
+  {
+   "repo": "flashbots/mev-boost",
+   "published": 1,
+   "opened": 1,
+   "ratings": 1
+  },
+  {
+   "repo": "flashbots/rbuilder",
+   "published": 0.7,
+   "opened": 0.7,
+   "ratings": 1
+  },
+  {
+   "repo": "foundry-rs/foundry",
+   "published": 0.89,
+   "opened": 0.89,
+   "ratings": 5
+  },
+  {
+   "repo": "intellij-solidity/intellij-solidity",
+   "published": 0.8,
+   "opened": 0.8,
+   "ratings": 1
+  },
+  {
+   "repo": "libp2p/libp2p",
+   "published": 0.9,
+   "opened": 0.9,
+   "ratings": 2
+  },
+  {
+   "repo": "nethereum/nethereum",
+   "published": 0.875,
+   "opened": 0.875,
+   "ratings": 2
+  },
+  {
+   "repo": "nethermindeth/nethermind",
+   "published": 0.7,
+   "opened": 0.7,
+   "ratings": 1
+  },
+  {
+   "repo": "openzeppelin/openzeppelin-contracts",
+   "published": 0.825,
+   "opened": 0.825,
+   "ratings": 2
+  },
+  {
+   "repo": "paradigmxyz/reth",
+   "published": 0.8,
+   "opened": 0.8,
+   "ratings": 1
+  },
+  {
+   "repo": "Plonky3/Plonky3",
+   "published": 0.75,
+   "opened": 0.75,
+   "ratings": 1
+  },
+  {
+   "repo": "remix-project-org/remix-project",
+   "published": 0.783333,
+   "opened": 0.7833333333333333,
+   "ratings": 3
+  },
+  {
+   "repo": "status-im/nimbus-eth2",
+   "published": 0.96,
+   "opened": 0.96,
+   "ratings": 1
+  },
+  {
+   "repo": "succinctlabs/op-succinct",
+   "published": 0.49,
+   "opened": 0.49,
+   "ratings": 1
+  },
+  {
+   "repo": "supranational/blst",
+   "published": 0.99,
+   "opened": 0.99,
+   "ratings": 1
+  },
+  {
+   "repo": "swiss-knife-xyz/swiss-knife",
+   "published": 0.8,
+   "opened": 0.8,
+   "ratings": 1
+  },
+  {
+   "repo": "vyperlang/vyper",
+   "published": 0.8,
+   "opened": 0.8,
+   "ratings": 1
+  }
+ ]
+}

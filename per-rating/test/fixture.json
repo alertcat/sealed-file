@@ -1,0 +1,52 @@
+{
+ "time": {
+  "round": {
+   "v": 1,
+   "network": "chiado",
+   "mode": "time",
+   "id": "fixture",
+   "nonce": "0x78a2f0f270745762214988985a765ca7",
+   "opensAt": 1797358086,
+   "identityPrefix": "0xfec3671569ddbd0c666f601d579c7ba1833990aded0ebe4d75ec6be4aac1bbab",
+   "identity": "0x1a4a8b3c2d62e3e349167cf30bb96bb341be6f795a547579d57d69be43b672f9",
+   "eon": 16,
+   "eonKey": "0x8675347b53e2b1f0941b7ea6f0f89f6d3118deaf7452fd90a9d17fa6b4469d80895ba035420c2e19b7c5a95788ed23670dda180842f56c49690e8114a3bfd56d2b0d5e9e89568442902464fb2e44176629c0abea9d18d3142913ba607b0c6b7c",
+   "registrationTx": "0x10adb418f8033174b0e5197a93f3594aa74508fcc3eaf0f7cd688cee116336b5"
+  },
+  "check": {
+   "ok": true,
+   "onChain": true,
+   "opensAt": 1797358086
+  },
+  "early": {
+   "open": false,
+   "status": 400,
+   "reason": "timestamp not reached yet, decryption key requested too early"
+  },
+  "key": "0x8f789020ff8ce9c0b65795289c6ef8aee6ff502e42197395c779f11d9de487ba542b4c281eb79676eb281c915ca908fe"
+ },
+ "event": {
+  "round": {
+   "v": 1,
+   "network": "chiado",
+   "mode": "event",
+   "id": "fixture-event",
+   "nonce": "0xbaf046115fc9e76aadace77e6086c4a8",
+   "ttlBlocks": 2000,
+   "closeSignal": "0x0929b9458a9b30bd77c556ce35d6270c942de7f209240fa263e132b17a8f34b2",
+   "trigger": "0x02f865942693a4fb363add4356e6b80ac5a27ff05fea6d9ff84ee6c28080e205a0a254e5a8078a79959db8c7203cbd84a28d6e1b9750d0c4fd743a1a069c21b05be6c28005e205a00929b9458a9b30bd77c556ce35d6270c942de7f209240fa263e132b17a8f34b2",
+   "identityPrefix": "0xa1b9c8d8bc9e2678a85dd4ce2127f26d19758389d4f72f41d1ce4772fdc5bae5",
+   "identity": "0xa5b1e7625ef037093e77a20390386e78ced133f6c1b3611344169a337b3ecdb8",
+   "eon": 16,
+   "eonKey": "0x8675347b53e2b1f0941b7ea6f0f89f6d3118deaf7452fd90a9d17fa6b4469d80895ba035420c2e19b7c5a95788ed23670dda180842f56c49690e8114a3bfd56d2b0d5e9e89568442902464fb2e44176629c0abea9d18d3142913ba607b0c6b7c",
+   "registrationTx": "0xacb399f2eaba7e8261da47da1c0723e6529670d7648c3479ddaad7aec9f18eb9"
+  },
+  "early": {
+   "open": false,
+   "status": 404,
+   "reason": "decryption key doesn't exist"
+  },
+  "closeTx": "0x2f1b993571d0ef87ef9a28cfc6b94bcf8c469351bdfc552515d123ad6362bc7e",
+  "key": "0x99cd836919daee2792dd80b469806f20b6bba15e3779fe84e6393cd997e98fb954e4dd1de46bb7d7f973cf372f412f1b"
+ }
+}

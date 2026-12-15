@@ -1,0 +1,24 @@
+{
+  "name": "sealed-file",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Encrypt a file now, let everyone open it at a date you set. Runs on your computer, uses Shutter for the key.",
+  "type": "module",
+  "license": "MIT",
+  "homepage": "https://sealed-file.vercel.app",
+  "repository": "github:alertcat/sealed-file",
+  "scripts": {
+    "test": "node --test test/",
+    "build": "node build.mjs"
+  },
+  "dependencies": {
+    "@shutter-network/shutter-sdk": "0.0.2",
+    "viem": "2.23.2"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.0"
+  },
+  "overrides": {
+    "ws": "8.23.2"
+  }
+}

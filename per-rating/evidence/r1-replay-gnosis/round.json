@@ -1,0 +1,13 @@
+{
+ "v": 1,
+ "network": "gnosis",
+ "mode": "time",
+ "id": "deep-funding-originality-r1-replay",
+ "nonce": "0x29f645d993a76aa99fe356e7f24a3427",
+ "opensAt": 1797359530,
+ "identityPrefix": "0xbcf6981e05220b8fc57faa08c277fbe43f8ac5ba0a8dfb7bd3eb2f8655eb13ae",
+ "identity": "0x4d1806ff76514791cea810e03f41570e70f13c3093690c9b12f529dbca4b3711",
+ "eon": 1,
+ "eonKey": "0xa4ce51d427803fa4744c3ca8bfa9576083537ba7a22311ea58c8762b362a022a5ff0b0e3b5daf61584bfede16cedc7c80a4c422da7e5ac3179e280a3277ac5c20138d94ef3cbfbdb713c8ee235242e802f6363b93c0932a8127598f03279fc4b",
+ "registrationTx": "0x203a6b23016a8062072163c3997a45d6b58e3bc47c79b7ee1f7afc1f1fc4d66d"
+}

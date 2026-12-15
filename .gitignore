@@ -1,0 +1,10 @@
+node_modules/
+*.PRIVATE-backup-key.json
+/sealed-*.json
+/opened-*
+.taste-skill/
+.vercel/
+# site/ keeps only its two source files; the website itself is in public/
+site/*
+!site/index.src.html
+!site/make.mjs

@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="en" data-type="software" data-tone="dark" data-radius="sharp" data-ground="sage" data-buttons="solid" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sealed File: timed file sealing for juries and markets</title>
+<meta name="description" content="Encrypt a results file now, publish it, and let everyone open it at the time you set.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Sealed File: timed file sealing for juries and markets">
+<meta property="og:description" content="Publish your results sealed. Shutter's key holders release the key at the time you set.">
+<meta property="og:url" content="https://sealed-file.vercel.app/">
+<meta property="og:image" content="https://sealed-file.vercel.app/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0f0f0f">
+<link rel="canonical" href="https://sealed-file.vercel.app/">
+<meta name="site-kind" content="software">
+<meta name="page-type" content="software">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400..700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/ui/cards.css">
+<link rel="stylesheet" href="assets/motion/motion.css">
+<link rel="stylesheet" href="assets/backgrounds/backgrounds.css">
+<link rel="stylesheet" href="assets/layout/layout.css">
+<link rel="stylesheet" href="assets/icons/icon.css">
+<link rel="stylesheet" href="assets/diagrams/diagram.css">
+<style>
+:root {
+  --p-bg: #0f0f0f; --p-surface: #1a1a1a; --p-ink: #ffffff; --p-muted: #8f8f8f;
+  --p-accent: #dafa9c; --p-accent-ink: #0f0f0f; --p-action: #dafa9c; --p-action-ink: #0f0f0f;
+  --p-inv-bg: #ffffff; --p-inv-surface: #ececec; --p-inv-ink: #0f0f0f; --p-inv-muted: #5f5f5f;
+  --p-inv-accent: #0f0f0f; --p-inv-accent-ink: #ffffff; --p-inv-action: #0f0f0f; --p-inv-action-ink: #ffffff;
+  --font-display: "Outfit", system-ui, sans-serif;
+  --font-text: "Outfit", system-ui, sans-serif;
+  --font-mono: "DM Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --display-weight: 400;
+  --display-tracking: -0.03em;
+  --display-tracking-xl: -0.04em;
+}
+</style>
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script src="assets/backgrounds/backgrounds.js"></script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="assets/moments/moments.js">
+<link rel="modulepreload" href="assets/moments/lib.js">
+<link rel="modulepreload" href="assets/moments/liquid-type/moment.js">
+<style>
+/* the tool's own window, drawn as the tool looks (sealed-file.html); lime marks only what has opened */
+.sf { --w-bg: #151515; --w-line: rgb(255 255 255 / .11); --w-ink: #f4f4f4; --w-soft: #a3a3a3; --w-open: #dafa9c;
+  background: var(--w-bg); color: var(--w-ink); font: 400 14px/1.45 var(--font-text); border-radius: 8px; box-shadow: 0 0 0 1px rgb(0 0 0 / .5), 0 24px 60px -24px rgb(0 0 0 / .7); overflow: hidden; }
+.sf__bar { display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 0 20px; border-bottom: 1px solid var(--w-line); }
+.sf__bar b { font-weight: 500; } .sf-ic { width: 16px; height: 16px; flex: none; margin-right: -4px; color: var(--w-soft); } .sf__bar > :last-child { margin-left: auto; }
+.sf__state { font-size: 13px; color: var(--w-soft); white-space: nowrap; }
+.sf__state--open { color: #0f0f0f; background: var(--w-open); padding: 2px 10px; border-radius: 4px; font-weight: 500; }
+.sf__code { font: 400 13px/1.7 var(--font-mono); color: var(--w-soft); overflow-wrap: anywhere; margin: 0; white-space: pre-wrap; }
+.sf__code b { font-weight: 400; color: var(--w-ink); }
+.sf__facts { display: grid; margin: 0; } .sf__facts > div { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 12px; padding: 11px 0; border-bottom: 1px solid var(--w-line); }
+.sf__facts dt { color: var(--w-soft); } .sf__facts dd { margin: 0; overflow: hidden; text-overflow: clip; white-space: nowrap; }
+.sf__date { font: 400 34px/1.08 var(--font-display); letter-spacing: -.03em; margin: 4px 0 18px; }
+/* hero */
+.hero__art > .ly-piece--main .sf__main { padding: 26px var(--ly-cut-room) 26px 28px; }
+.hero__art > .sf-note { left: var(--s-6); bottom: var(--s-6); width: 300px; z-index: 2; padding: 16px 18px 10px; }
+.sf-note__head { display: flex; justify-content: space-between; align-items: center; padding-bottom: 10px; } .sf-note__head b { font-weight: 500; font-size: 15px; }
+.sf-note__line { display: flex; gap: 10px; align-items: baseline; padding: 8px 0; border-top: 1px solid var(--w-line); font-size: 13px; color: var(--w-soft); } .sf-note__line b { color: var(--w-ink); font-weight: 400; }
+@media (min-width: 1024px) { .hero--collage .hero__text { display: flex; flex-direction: column; align-self: stretch; } .hero--collage .hero-facts { margin-top: auto; } }
+/* the sealed file beside the opened one */
+.sf-pair.ui { background: var(--w-bg); color: var(--w-ink); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); margin-top: var(--s-7); position: relative; }
+.sf-pair > div { min-width: 0; min-height: 0; overflow: hidden; display: flex; flex-direction: column; position: relative; }
+.sf-pair > div + div { border-left: 1px solid var(--w-line); }
+.sf-pair > div::after { content: ""; position: absolute; inset: auto 0 0 0; height: 72px; background: linear-gradient(transparent, var(--w-bg)); pointer-events: none; }
+.sf-pair .sf__code { padding: 18px 20px 0; }
+.sf-table { width: 100%; border-collapse: collapse; font-size: 14px; } .sf-table th { text-align: left; font-weight: 400; color: var(--w-soft); } .sf-table :is(td, th) { padding: 9px 20px; border-bottom: 1px solid var(--w-line); white-space: nowrap; }
+.sf-table :is(td, th):not(:first-child) { text-align: right; font-variant-numeric: tabular-nums; } .sf-table td:nth-child(2) { color: var(--w-open); }
+@media (max-width: 767px) { .sf-pair.ui { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 2fr) minmax(0, 3fr); } .sf-pair > div + div { border-left: 0; border-top: 1px solid var(--w-line); } }
+/* steps */
+#steps .panel { --p-h: 452px; } #steps .sf { padding: 24px 24px 28px; }
+.sf-field { display: grid; gap: 6px; font-size: 13px; color: var(--w-soft); } .sf-field span { display: block; padding: 11px 12px; border: 1px solid rgb(255 255 255 / .2); border-radius: 4px; color: var(--w-ink); font-size: 15px; }
+.sf-btn { margin-top: 20px; height: 44px; display: grid; place-items: center; border-radius: 4px; background: var(--w-open); color: #0f0f0f; font-weight: 500; font-size: 15px; } .sf-btn--line { background: none; color: var(--w-ink); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .24); }
+.sf-note2 { margin: 8px 0 0; font-size: 13px; color: var(--w-soft); } .sf-drop { display: grid; place-content: center; text-align: center; gap: 2px; height: 132px; border: 1px dashed rgb(255 255 255 / .34); border-radius: 4px; font-size: 13px; color: var(--w-soft); } .sf-drop b { font-weight: 500; font-size: 16px; color: var(--w-ink); } .sf-file { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; padding: 13px 0; border-bottom: 1px solid var(--w-line); } .sf-file:first-child { padding-top: 0; } .sf-file small { color: var(--w-soft); font-size: 13px; }
+@media (min-width: 640px) and (max-width: 1279px) { #steps { --h: 2; } #steps .panel { --p-h: 400px; } }
+@media (min-width: 640px) and (max-width: 1023px) { #steps .panel { --p-h: 396px; } }
+@media (max-width: 639px) { .sf-desk { display: none !important; } #steps .panel { --p-h: 352px; } #steps .sf { padding: 20px; } #steps .sf .sf-hide { display: none; } #key .frame--split { aspect-ratio: 16 / 9; } #key .sf-lines li:nth-child(n+2) { display: none; } }
+/* statement */
+.sf-say { font-size: clamp(58px, 15.6vw, 124px) !important; line-height: .94 !important; letter-spacing: -.045em !important; max-width: none !important; text-wrap: balance; }
+#fixed .t-lead { margin-top: var(--s-6); max-width: 60ch; }
+.sf-lock.ui { background: var(--w-bg); color: var(--w-ink); } .sf-lock { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: var(--s-7); } .sf-lock > div { display: grid; gap: 4px; padding: 28px 28px 30px; min-width: 0; } .sf-lock > div + div { border-left: 1px solid var(--w-line); } .sf-lock .sf-ic { width: 22px; height: 22px; margin: 0 0 22px; color: var(--w-open); } .sf-lock span { color: var(--w-soft); } .sf-lock b { font-weight: 400; font-size: 19px; line-height: 1.35; } .sf-lock .sf-mono { font: 400 17px/1.5 var(--font-mono); overflow-wrap: anywhere; }
+@media (max-width: 767px) { .sf-lock { grid-template-columns: minmax(0, 1fr); margin-top: var(--s-6); } .sf-lock > div { grid-template-columns: auto minmax(0, 1fr); gap: 0 12px; padding: 12px 18px; } .sf-lock > div + div { border-left: 0; border-top: 1px solid var(--w-line); } .sf-lock .sf-ic { width: 18px; height: 18px; margin: 3px 0 0; grid-row: 1 / span 2; } .sf-lock b, .sf-lock .sf-mono { font-size: 15px; grid-column: 2; } }
+@media (min-width: 1024px) { .sf-say { font-size: min(152px, 10.55vw) !important; } }
+/* key and test */
+.sf-lit { background: radial-gradient(60% 52% at 12% 4%, #7d9c6f, transparent 72%), radial-gradient(58% 60% at 96% 100%, #eef2ea, transparent 70%), #cbd5c4; }
+@media (min-width: 640px) { #key .frame--split, #test .frame--split { aspect-ratio: auto; height: 400px; } } @media (min-width: 1024px) { #key .frame--split, #test .frame--split { height: 540px; } } @media (min-width: 1280px) { #key .frame--split, #test .frame--split { height: 660px; } }
+.sf-lines { list-style: none; padding: 0; margin: var(--s-5) 0; display: grid; } .sf-lines li { padding: 12px 0; border-bottom: 1px solid var(--line); }
+#test .frame--split > .sf-term { position: absolute; inset: 48px 40px auto 40px; width: auto; margin: 0; transform: none; } .sf-term .sf__code { padding: 18px 20px 22px; } .sf-term .sf__code i { font-style: normal; color: var(--w-open); }
+.closing .close__word { font-size: min(290px, calc((100vw - 2 * var(--gut)) * .2262)); line-height: 1; overflow: visible; margin-block: -0.08em -0.16em; }
+@media (max-width: 639px) { #test .frame--split { aspect-ratio: auto; height: auto; padding: 16px; } #test .frame--split > .sf-term { position: static; inset: auto; } .sf-term .sf__code { line-height: 1.55; padding: 14px 16px 18px; } .sf-term .sf-long { display: none; } .sf-pair.ui { grid-template-rows: 201px minmax(0, 1fr); } .sf-table tr:nth-child(n+8) { display: none; } .sf-table :is(td, th):nth-child(3) { display: none; } #questions .sf__code, #questions .t-lead, #test .rows li:first-child p { display: none; } #questions .sf__bar { border: 0; } #questions .sf-backup { margin-top: var(--s-5) !important; } }
+</style>
+</head>
+<body>
+<!-- type: software
+     deal: hero collage, nav nav-mega, close close-word, footer footer-statement, rhythm space, buttons solid, mark arc, grounds none; palette soot-pale-lime (dark while sealed, lime only on what has opened), pairing outfit, effect gradient-mesh in the hero frame
+     moments: liquid-type in #fixed -->
+<header class="nav">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Skip to content</a>
+    <a class="nav__logo" href="#top"><span class="mark" data-mark="arc" aria-hidden="true"></span>Sealed File</a>
+    <nav class="nav__links" aria-label="Main">
+      <div class="nav__item">
+        <a class="nav__link" href="#window">Product <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="nav__menu">
+          <div class="wrap grid">
+            <div class="menu-col span-3">
+              <p class="t-label">How it works</p>
+              <a href="#window">Before and after<span>One file, two views</span></a>
+              <a href="#steps">Three steps<span>Reserve, choose, publish</span></a>
+              <a href="#key">Key holders<span>Three of five are needed</span></a>
+            </div>
+            <div class="menu-col span-3">
+              <p class="t-label">Check it</p>
+              <a href="#test">Mainnet test<span>Run on 15 December 2026</span></a>
+              <a href="#questions">Limits<span>What sealing cannot prove</span></a>
+              <a href="https://github.com/alertcat/sealed-file">Source code<span>Build it and compare</span></a>
+            </div>
+            <a class="menu-card span-3 start-10" href="sealed-file.html#open">
+              <div class="panel"><div class="stage stage--fade-br"><div class="at-corner" style="--ax:24px;--ay:24px"><div class="sf" style="width:300px" aria-hidden="true"><div class="sf__bar"><b>Round results</b><span class="sf__state">Sealed</span></div><div class="sf__code" style="padding:12px 20px">{{HEX_SHORT}}</div></div></div></div></div>
+              <span class="t-card">Open a sealed file</span>
+              <span class="t-small muted">Check its date, then read it</span>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="nav__item"><a class="nav__link" href="#steps">Steps</a></div>
+      <div class="nav__item"><a class="nav__link" href="#key">Key</a></div>
+      <div class="nav__item"><a class="nav__link" href="#test">Test</a></div>
+      <div class="nav__item"><a class="nav__link" href="#questions">Questions</a></div>
+    </nav>
+    <div class="nav__actions"><a class="btn btn--primary" href="sealed-file.html">Seal a file</a></div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero hero--collage" data-enter aria-labelledby="hero-h">
+    <div class="wrap"><div class="hero-text grid hero__grid">
+      <div class="hero__text span-5">
+        <h1 id="hero-h">Timed file sealing for juries and markets</h1>
+        <p class="hero__lead">Encrypt your results today and publish the sealed file. At the time you set, Shutter&rsquo;s key holders release the key and everyone can open it.</p>
+        <div class="btn-row"><a class="btn btn--primary" href="sealed-file.html">Seal a file</a><a class="btn btn--secondary" href="#test">See the test</a></div>
+        <dl class="hero-facts"><div><dt>To open it early</dt><dd>3 of 5 key holders</dd></div><div><dt>Largest file</dt><dd>8 MB</dd></div><div><dt>Price</dt><dd>Free, no account</dd></div></dl>
+      </div>
+      <div class="hero__art span-6 start-7" role="img" aria-label="A results file sealed until 15 December 2026, then opened with the same fingerprint" data-visual data-fx="gradient-mesh" data-fx-seed="41" data-fx-palette='{"bg":"#cdd6c6","surface":"#dce3d6","ink":"#262d24","accent":"#6c8e63"}' data-fx-params='{"drift":0}'>
+        <div class="ly-piece ly-piece--main sf" aria-hidden="true">
+          <div class="sf__bar"><svg class="sf-ic" viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M5 7V5a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" stroke-width="1.4"/></svg><b>{{LABEL}}</b><span class="sf__state" style="margin-right:var(--ly-cut-room)">Sealed</span></div>
+          <div class="sf__main">
+            <p class="sf__state">Opens</p>
+            <p class="sf__date">{{DAY}},<br>{{TIME}} UTC</p>
+            <dl class="sf__facts">
+              <div><dt>Confirmed on</dt><dd>Gnosis Chain</dd></div>
+              <div><dt>Key holders</dt><dd>3 of 5 needed</dd></div>
+              <div><dt>Reservation</dt><dd>{{TX_SHORT}}</dd></div>
+            </dl>
+            <div class="sf__code" style="margin-top:18px">{{HEX_HERO}}</div>
+          </div>
+        </div>
+        <div class="ly-piece ly-piece--note sf sf-note" aria-hidden="true" data-ly-steps="700">
+          <div class="sf-note__head"><b>{{FILE}}</b><span class="sf__state sf__state--open" data-step data-step-at="4">Open</span></div>
+          <div class="sf-note__line" data-step><span>Asked early: <b>refused</b></span></div>
+          <div class="sf-note__line" data-step><span>Opened at <b>{{TIME}} UTC</b></span></div>
+          <div class="sf-note__line" data-step><span>1,364 bytes, <b>same fingerprint</b></span></div>
+        </div>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="section" id="window" aria-labelledby="window-h">
+    <div class="wrap">
+      <div class="grid">
+        <h2 id="window-h" class="span-5">One file, before and after its date</h2>
+        <div class="span-6 start-7 stack-4">
+          <p class="t-lead">The sealed file from our test on 15 December, and the same file after {{TIME}} UTC: 33 public averages from Deep Funding&rsquo;s first round.</p>
+          <a class="link" href="{{TX_URL}}">See the reservation</a>
+        </div>
+      </div>
+      <div class="ui sf sf-pair fill" role="img" aria-label="Left: the sealed file, unreadable. Right: the same file opened, a table of repositories and their average scores">
+        <div aria-hidden="true"><div class="sf__bar"><svg class="sf-ic" viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M5 7V5a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" stroke-width="1.4"/></svg><b>sealed.json</b><span class="sf__state">Sealed until {{TIME}} UTC</span></div><div class="sf__code">{{JSON}}</div></div>
+        <div aria-hidden="true"> <div class="sf__bar"><svg class="sf-ic" viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M5 7V5a3 3 0 0 1 5.7-1.3" fill="none" stroke="currentColor" stroke-width="1.4"/></svg><b>{{FILE}}</b><span class="sf__state sf__state--open">Open</span></div><table class="sf-table"><tr><th>Repository</th><th>Average</th><th>Ratings</th></tr>{{ROWS}}</table></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="steps" style="--hm: 2" aria-labelledby="steps-h">
+    <div class="wrap">
+      <div class="section-head"><h2 id="steps-h">Seal a file in three steps</h2></div>
+      <div class="grid">
+        <article class="card card--row card--open span-4">
+          <h3>Reserve the file&rsquo;s opening time</h3>
+          <p>Pick a date and a public title. The page checks the reservation on Gnosis Chain.</p>
+          <div class="panel"><div class="stage"><div class="at-rise fit" style="--fit-max:340px;--ax:max(24px, 50% - 170px);--ay:40px;--ay-sm:20px"><div class="sf" aria-hidden="true">
+            <div class="sf-field">Opens, UTC<span>{{DAY}}, {{TIME}}</span></div>
+            <div class="sf-field" style="margin-top:16px">Public title<span>Round 1 averages</span></div>
+            <div class="sf-btn">Reserve this time</div>
+            <div class="sf-file" style="margin-top:20px"><span>Confirmed on</span><span class="sf__state">Gnosis Chain</span></div>
+            <div class="sf-file sf-hide" style="border:0;padding-bottom:0"><span>To open it early</span><span class="sf__state">3 of 5 holders</span></div>
+          </div></div></div></div>
+        </article>
+        <article class="card card--row card--open span-4">
+          <h3>Choose the file</h3>
+          <p>Disconnect first if you like. Your browser encrypts the file and sends nothing.</p>
+          <div class="panel"><div class="stage"><div class="at-rise fit" style="--fit-max:340px;--ax:max(24px, 50% - 170px);--ay:40px;--ay-sm:20px"><div class="sf" aria-hidden="true">
+            <div class="sf-drop"><b>{{FILE}}</b>1,364 bytes</div>
+            <div class="sf-file" style="padding-top:20px"><span>Sealed in</span><span class="sf__state">Your browser</span></div>
+            <div class="sf-file"><span>This computer</span><span class="sf__state">Offline</span></div>
+            <div class="sf-file sf-hide" style="border:0;padding-bottom:0"><span>Network requests</span><span class="sf__state">0</span></div>
+          </div></div></div></div>
+        </article>
+        <article class="card card--row card--open span-4">
+          <h3>Publish the sealed file</h3>
+          <p>Post the sealed file anywhere. Keep the backup key for the day Shutter is down.</p>
+          <div class="panel"><div class="stage"><div class="at-rise fit" style="--fit-max:340px;--ax:max(24px, 50% - 170px);--ay:40px;--ay-sm:20px"><div class="sf" aria-hidden="true">
+            <div class="sf-btn" style="margin-top:0">Save the sealed file</div>
+            <p class="sf-note2">Publish this one anywhere.</p>
+            <div class="sf-btn sf-btn--line">Save the backup key</div>
+            <p class="sf-note2">Keep it private.</p>
+            <div class="sf__code sf-hide" style="margin-top:18px;padding-top:18px;border-top:1px solid var(--w-line)">{{HEX_SHORT}}</div>
+          </div></div></div></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="key" aria-labelledby="key-h">
+    <div class="wrap">
+      <div class="grid grid--top">
+        <div class="span-5">
+          <h2 id="key-h">5 key holders, 3 needed per file</h2>
+          <p class="t-lead" style="margin-top:var(--s-5)">A random AES-256 key encrypts your file. Shutter&rsquo;s public key then encrypts that key, and each holder keeps one share of what opens it.</p>
+          <ul class="sf-lines"><li>Holder count and opening time are read from the chain</li><li>Two public nodes have to give the same answer</li><li>A backup key opens the same file without Shutter</li></ul>
+          <a class="link" href="#questions">Read the limits</a>
+        </div>
+        <div class="frame frame--split span-6 start-7"><div class="dg" data-diagram><script type="application/json">{"layout":"fanin","alt":"Shares from the key holders combine into the file key at the opening time, and the file opens for everyone.","sources":[{"label":"Holder 1","icon":"ui:key-round","sub":"one share"},{"label":"Holder 2","icon":"ui:key-round","sub":"one share"},{"label":"Holder 3","icon":"ui:key-round","sub":"one share"},{"label":"Holder 4","icon":"ui:key-round","sub":"one share"},{"label":"Holder 5","icon":"ui:key-round","sub":"one share"}],"target":{"label":"File key","icon":"ui:lock-open"},"then":{"label":"Everyone","icon":"ui:users","meta":"can read it"}}</script></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="fixed" aria-labelledby="fixed-h">
+    <div class="wrap">
+      <h2 id="fixed-h" class="mo-lt__type sf-say" data-moment="liquid-type" data-moment-opts='{"strength":1}'>File fixed today, readable on its date</h2>
+      <p class="t-lead">The title, the opening time and the content are locked together. Change one and the sealed file no longer opens.</p>
+      <div class="ui sf sf-lock" role="img" aria-label="The three locked parts: title, opening time and content"><div><svg class="sf-ic" viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M5 7V5a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" stroke-width="1.4"/></svg><span>Title</span><b>{{LABEL}}</b></div><div><svg class="sf-ic" viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M5 7V5a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" stroke-width="1.4"/></svg><span>Opening time</span><b>{{DAY}}, {{TIME}} UTC</b></div><div><svg class="sf-ic" viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M5 7V5a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" stroke-width="1.4"/></svg><span>Content</span><b class="sf-mono">{{CHECK}}</b></div></div>
+    </div>
+  </section>
+
+  <section class="section" id="test" aria-labelledby="test-h">
+    <div class="wrap">
+      <div class="grid grid--top">
+        <div class="span-5">
+          <h2 id="test-h">Tested on Gnosis Chain, 15 December 2026</h2>
+          <ul class="rows" style="margin-top:var(--s-6)">
+            <li><span class="rows__name">Juror ratings sealed one by one</span><p>Public ratings from Deep Funding&rsquo;s first round, opened at 18:32 UTC.</p><span class="rows__value">51 of 51 opened</span></li>
+            <li><span class="rows__name">Averages worked out again</span><p>Compared with the published results.</p><span class="rows__value">33 of 33 match</span></li>
+            <li><span class="rows__name">Requests before the time</span><span class="rows__value">2 of 2 refused</span></li>
+          </ul>
+          <a class="link" style="margin-top:var(--s-5)" href="https://github.com/alertcat/sealed-file/tree/main/evidence">See the log and files</a>
+        </div>
+        <div class="frame frame--split sf-lit span-6 start-7" role="img" aria-label="The command line: the file is refused before {{TIME}} UTC, then opens with the fingerprint of the original">
+          <div class="sf sf-term" aria-hidden="true"><div class="sf__bar"><b>Terminal</b><span class="sf__state">Gnosis Chain</span></div><div class="sf__code">{{TERMINAL}}</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="questions" aria-labelledby="questions-h">
+    <div class="wrap">
+      <div class="grid grid--top">
+        <div class="span-5"><h2 id="questions-h">Questions about limits</h2><p class="t-lead" style="margin-top:var(--s-4)">Two answers depend on your backup key.</p><div class="sf sf-backup" role="img" aria-label="The backup key file: it opens the sealed file without Shutter" style="margin-top:var(--s-6)"><div class="sf__bar"><svg class="sf-ic" viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M5 7V5a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" stroke-width="1.4"/></svg><b>Backup key</b><span class="sf__state">Keep private</span></div><div class="sf__code" style="padding:16px 20px 20px">{{BACKUP}}</div></div></div>
+        <div class="faq span-6 start-7">
+          <div class="faq__item"><h3>Can someone open a file early?</h3><p>Yes, if three of Shutter&rsquo;s five key holders work together, or if your backup key leaks.</p></div>
+          <div class="faq__item"><h3>How do I open a file if Shutter is down?</h3><p>Publish the backup key. Everyone can then open and check the same sealed file.</p></div>
+          <div class="faq__item"><h3>Does my file leave my computer?</h3><p>No. The browser encrypts it, and the page can only reach Shutter and four public nodes.</p></div>
+          <div class="faq__item"><h3>What does it cost to seal a file?</h3><p>Nothing today. Shutter allows five reservations a day without an API key.</p></div>
+          <div class="faq__item sf-desk"><h3>How do I check the sealing code?</h3><p><a class="link" href="https://github.com/alertcat/sealed-file">Build the page from source</a> and compare fingerprints. The same source gives the same file, byte for byte.</p></div>
+          <div class="faq__item"><h3>What can a sealed file not prove?</h3><p>Who saw the original before you sealed it.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer closing footer--statement" id="contact" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--word">
+      <div class="section-head--split">
+        <div><h2 id="close-h">Practise on the testnet first</h2><p class="t-lead">A test file can open two minutes later. You need no wallet and no account.</p></div>
+        <a class="btn btn--primary" href="sealed-file.html">Seal a file<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+      </div>
+      <p class="close__word" aria-hidden="true">Sealed File</p>
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-6 stack-5"><a class="nav__logo" href="#top"><span class="mark" data-mark="arc" aria-hidden="true"></span>Sealed File</a><p class="footer__lede">Timed file sealing on Shutter&rsquo;s key network.</p></div>
+        <div class="span-3 start-7 footer__col"><h3>Product</h3><ul><li><a href="#window">Before and after</a></li><li><a href="#steps">Three steps</a></li><li><a href="#key">Key holders</a></li></ul></div>
+        <div class="span-3 footer__col"><h3>Check it</h3><ul><li><a href="#test">Mainnet test</a></li><li><a href="#questions">Limits</a></li><li><a href="sealed-file.html#open">Open a sealed file</a></li><li><a href="https://github.com/alertcat/sealed-file">Source code</a></li></ul></div>
+      </div>
+      <div class="footer__legal"><span>&copy; 2026 Sealed File</span><a href="licences.txt">Licences</a></div>
+    </div>
+  </div>
+</footer>
+<script type="module" src="assets/system.js"></script>
+<script type="module" src="assets/motion/motion.js"></script>
+<script type="module" src="assets/layout/layout.js"></script>
+<script type="module" src="assets/diagrams/mount.js"></script>
+</body>
+</html>

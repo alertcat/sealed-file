@@ -1,0 +1,42 @@
+{
+ "a": {
+  "r": {
+   "network": "chiado",
+   "opensAt": 1797359348,
+   "identityPrefix": "0x8ffbeb41de5240e5ab7c73df71bbb23c8056d77d646091578cae77fc5e455d7a",
+   "identity": "0x4f1b18506460c889f68d926cf384eb4243b2dd11597ade90ab431a9f5dcb3ea4",
+   "eon": 16,
+   "eonKey": "0x8675347b53e2b1f0941b7ea6f0f89f6d3118deaf7452fd90a9d17fa6b4469d80895ba035420c2e19b7c5a95788ed23670dda180842f56c49690e8114a3bfd56d2b0d5e9e89568442902464fb2e44176629c0abea9d18d3142913ba607b0c6b7c",
+   "registrationTx": "0x1b3417277cd2af800821709b5c857003039c28d6bba651a35c62a8b953442fee"
+  },
+  "c": {
+   "ok": true,
+   "holders": 5,
+   "needed": 3
+  },
+  "early": {
+   "refused": "timestamp not reached yet, decryption key requested too early"
+  },
+  "key": "0x8c0d12388fbdd657a19703eb7c7976842ff8a34cad405e5fa2c480b974b19e3cc29d8741423262dadaadd81ac85f3fe8"
+ },
+ "b": {
+  "r": {
+   "network": "chiado",
+   "opensAt": 1797359354,
+   "identityPrefix": "0x03875c09939e61cf4c86578f396c00ca30e23fc1f5802f22e4feaab57052ccf1",
+   "identity": "0xd9497e4951c80ff7a9f0099d94c0cc734d5f5abf95c5d2c7c3d670a3bf271f14",
+   "eon": 16,
+   "eonKey": "0x8675347b53e2b1f0941b7ea6f0f89f6d3118deaf7452fd90a9d17fa6b4469d80895ba035420c2e19b7c5a95788ed23670dda180842f56c49690e8114a3bfd56d2b0d5e9e89568442902464fb2e44176629c0abea9d18d3142913ba607b0c6b7c",
+   "registrationTx": "0x65f1cb6b7845a1b2c6af82dae96fdabf8a1048bce19477a1e73d85bb3c5ef422"
+  },
+  "c": {
+   "ok": true,
+   "holders": 5,
+   "needed": 3
+  },
+  "early": {
+   "refused": "timestamp not reached yet, decryption key requested too early"
+  },
+  "key": "0xa89258b71781d1cb676aebf5dda5c77db300cbf3091fca1da0c7c67157a5375c666759803d8292ddb0ab2fadd663495f"
+ }
+}
