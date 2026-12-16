@@ -241,7 +241,7 @@
         <div class="span-5">
           <h2 id="key-h">5 key holders, 3 needed per file</h2>
           <p class="t-lead" style="margin-top:var(--s-5)">A random AES-256 key encrypts your file. Shutter&rsquo;s public key then encrypts that key, and each holder keeps one share of what opens it.</p>
-          <ul class="sf-lines"><li>Holder count and opening time are read from the chain</li><li>Two public nodes have to give the same answer</li><li>A backup key opens the same file without Shutter</li></ul>
+          <ul class="sf-lines"><li>Holder count and opening time are read from the chain</li><li>Two public nodes are asked, and a mismatch stops the sealing</li><li>A backup key opens the same file without Shutter</li></ul>
           <a class="link" href="#questions">Read the limits</a>
         </div>
         <div class="frame frame--split span-6 start-7"><div class="dg" data-diagram><script type="application/json">{"layout":"fanin","alt":"Shares from the key holders combine into the file key at the opening time, and the file opens for everyone.","sources":[{"label":"Holder 1","icon":"ui:key-round","sub":"one share"},{"label":"Holder 2","icon":"ui:key-round","sub":"one share"},{"label":"Holder 3","icon":"ui:key-round","sub":"one share"},{"label":"Holder 4","icon":"ui:key-round","sub":"one share"},{"label":"Holder 5","icon":"ui:key-round","sub":"one share"}],"target":{"label":"File key","icon":"ui:lock-open"},"then":{"label":"Everyone","icon":"ui:users","meta":"can read it"}}</script></div></div>
