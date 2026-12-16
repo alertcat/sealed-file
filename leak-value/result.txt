@@ -1,0 +1,24 @@
+Round 3 originality markets on Optimism, block 160882511 (2026-12-15T19:43:19Z): 98 markets, 196 pools
+
+What one person earns who knows every result early and trades each pool once to its true value, in sUSDS
+  distance of every       average of both    all scores    all scores    money needed    with only
+  score from its price    directions         higher        lower         for all of it    1,000 sUSDS
+  0.05                    45                 46            44            1813             42
+  0.10                    185                198           172           5047             116
+  0.20                    845                1004          686           19079            259
+  as Round 1 spread *     407                                                             140
+* Round 1's 33 published averages lie 0.12 from their own mean on average. This row uses those 33 distances.
+Not counted: 0.07 sUSDS that anyone can earn today without knowing a score, where UP and DOWN do not add up to 1.
+
+One result instead of all 98, at a distance of 0.10: median 1.90 sUSDS. The largest:
+  2.22  protofire/solhint
+  2.21  succinctlabs/op-succinct
+  2.19  ethpandaops/ethereum-helm-charts
+  2.18  ethpandaops/checkpointz
+  2.14  EspressoSystems/jellyfish
+The ten largest markets hold 11% of the total.
+
+In Round 1, 23 of 33 repositories had a single rating: one juror knew the final result the moment they gave it.
+With the same share in 98 markets, about 68 results would each be known to one juror before any file exists.
+
+Checked on the chain at the same block: all 98 markets name outcome 0 DOWN and outcome 1 UP and pay by a score of 0 to 100; the liquidity of 196 of 196 pools adds up; 392 trades match Uniswap's own quoter to within one part in a million.
